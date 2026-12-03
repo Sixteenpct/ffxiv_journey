@@ -76,6 +76,12 @@ const academyCSS = await readFile(path.join(root,"pve/courses/courses.css"),"utf
 const readerCSS = await readFile(path.join(root,"pve/reader.css"),"utf8");
 const portalCSS = await readFile(path.join(root,"assets/library-portals.css"),"utf8");
 const contentHTML = await readFile(path.join(root,"pve/content/index.html"),"utf8");
+// The lecture catalogue is a child of the Job Academy, not another academy.
+for (const label of ["<h1>職業養成講義</h1>","<p class=\"eyebrow\">JOB LECTURES</p>","從操作基礎到實戰應用，逐步建立對職業的理解。","id=\"lecture-index-heading\">職業養成講義</h2>",">返回職業養成學院 ↗</a>"]) {
+  if (!lectureHTML.includes(label)) problems.push("Job lecture catalogue identity: "+label);
+}
+if (!contentHTML.includes('id="content-library-heading">副本攻略講義</h2>')) problems.push("Keep parallel lecture table names");
+if (lectureHTML.includes("講義總索引") || html.includes("講義總索引")) problems.push("Legacy lecture-index label remains on academy pages");
 // t3: native tables retain exactly one real title link per course row.
 for (const [name, page, columns] of [["lectures",lectureHTML,5],["content",contentHTML,4]]) {
   const table = page.match(/<table class="course-table">([\s\S]*?)<\/table>/)?.[1] ?? "";
@@ -104,7 +110,7 @@ for (const [name, page, columns] of [["lectures",lectureHTML,5],["content",conte
 }
 for (const [name, page] of [["academy",html],["content",contentHTML],["lectures",lectureHTML]]) {
   if (/data-learning-destination="journal"|href="[^"]*\/journal\/"/.test(page)) problems.push(name+": paused journal portal must remain absent");
-  if (page.includes(">講義總索引 ↗</a>")) problems.push(name+": independent lecture-index shortcut must remain removed");
+  if (page.includes(">講義總索引 ↗</a>") || page.includes(">職業養成講義 ↗</a>")) problems.push(name+": independent lecture-index shortcut must remain removed");
 }
 const p7 = portalCSS.split("/* p7 |")[1]?.split("/* p8 |")[0] ?? "";
 if (!html.includes('href="../content/"') || !contentHTML.includes('href="../courses/"') ||
