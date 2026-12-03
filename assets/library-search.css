@@ -22,3 +22,11 @@
 .page-journal .course-table .table-empty{padding:32px 15px;text-align:center;background:#fffdf6;line-height:1.9;color:#796e52}
 .page-journal .course-table .table-empty strong{display:block;font-size:16px;font-weight:650}
 @media(max-width:600px){.page-course-library .library-search [role=status]{flex-basis:100%}.page-course-library .library-nav{margin-bottom:12px}}
+
+/* t1: match the current catalogue palette; do not alter search geometry. */
+:is(.page-lecture-index,.page-content-library) .library-search :is(.search-field,[role=status]){color:var(--catalog-text)}
+:is(.page-lecture-index,.page-content-library) .library-search input{border-color:var(--catalog-border)}
+:is(.page-lecture-index,.page-content-library) .library-search button{background:var(--catalog-bg);border-color:var(--catalog-border);color:var(--catalog-text)}
+:is(.page-lecture-index,.page-content-library) .library-search button:not(:disabled):hover{background:var(--catalog-hover);border-color:var(--catalog-hover-border)}
+:is(.page-lecture-index,.page-content-library) .library-search :is(input,button):focus-visible{outline-color:var(--catalog-text)}
+.page-lecture-index .course-table .lecture-title{color:var(--catalog-text)}
