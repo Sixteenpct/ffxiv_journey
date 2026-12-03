@@ -10,6 +10,21 @@
     const empty = document.querySelector(config.empty);
     if (!empty) continue;
     const rows = [...document.querySelectorAll(config.rows)];
+    // The real title link remains the keyboard and no-JS fallback.
+    // Extend its native navigation to the rest of the row without replacing table semantics.
+    for (const row of rows) {
+      const link = row.querySelector('a.course-row-link[href]');
+      if (!link) continue;
+      row.classList.add('is-clickable');
+      row.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 ||
+            event.target.closest('a,button,input,select,textarea,label,[contenteditable]')) return;
+        const selection = window.getSelection();
+        if (selection && !selection.isCollapsed &&
+            (row.contains(selection.anchorNode) || row.contains(selection.focusNode))) return;
+        link.click();
+      });
+    }
     const search = document.querySelector('#library-search');
     const reset = document.querySelector('#library-reset');
     const count = document.querySelector('#library-result-count');

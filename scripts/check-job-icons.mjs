@@ -76,6 +76,32 @@ const academyCSS = await readFile(path.join(root,"pve/courses/courses.css"),"utf
 const readerCSS = await readFile(path.join(root,"pve/reader.css"),"utf8");
 const portalCSS = await readFile(path.join(root,"assets/library-portals.css"),"utf8");
 const contentHTML = await readFile(path.join(root,"pve/content/index.html"),"utf8");
+// t3: native tables retain exactly one real title link per course row.
+for (const [name, page, columns] of [["lectures",lectureHTML,5],["content",contentHTML,4]]) {
+  const table = page.match(/<table class="course-table">([\s\S]*?)<\/table>/)?.[1] ?? "";
+  const header = table.match(/<thead>([\s\S]*?)<\/thead>/)?.[1] ?? "";
+  const colgroup = table.match(/<colgroup>([\s\S]*?)<\/colgroup>/)?.[1] ?? "";
+  const rows = [...table.matchAll(/<tr\b[^>]*data-(?:job|version)="[^"]+"[^>]*>([\s\S]*?)<\/tr>/g)];
+  if ((header.match(/<th\b/g)||[]).length !== columns ||
+      (colgroup.match(/<col\b/g)||[]).length !== columns ||
+      !table.includes('colspan="'+columns+'" class="table-empty"') ||
+      /<th[^>]*>講義<\/th>|>閱讀 ↗<\/a>/.test(table) || !rows.length)
+    problems.push(name+": old reading column or incorrect table geometry");
+  for (const [, row] of rows) {
+    const links = [...row.matchAll(/<a class="course-row-link" href="([^"]+)" target="_blank" rel="noopener noreferrer" aria-label="[^"]+">([^<]+)<\/a>/g)];
+    const id = row.match(/<(?:th|td)\b[^>]*>([A-Z]\d+)<\/(?:th|td)>/)?.[1];
+    const expected = id && (name === "lectures" ? "../" : "") + id.toLowerCase() + "/";
+    if ((row.match(/<(?:td|th)\b/g)||[]).length !== columns ||
+        (row.match(/<a\b/g)||[]).length !== 1 || links.length !== 1 ||
+        links[0][1] !== expected || !links[0][2].trim())
+      problems.push(name+": invalid title link or row layout for "+id);
+    else {
+      const folder = name === "lectures" ? "pve/courses/lectures" : "pve/content";
+      try { await access(path.join(root,folder,links[0][1],"index.html")); }
+      catch { problems.push(name+": missing course destination "+links[0][1]); }
+    }
+  }
+}
 for (const [name, page] of [["academy",html],["content",contentHTML],["lectures",lectureHTML]]) {
   if (/data-learning-destination="journal"|href="[^"]*\/journal\/"/.test(page)) problems.push(name+": paused journal portal must remain absent");
   if (page.includes(">講義總索引 ↗</a>")) problems.push(name+": independent lecture-index shortcut must remain removed");
