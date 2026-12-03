@@ -82,9 +82,9 @@ for (const [name, page] of [["academy",html],["content",contentHTML],["lectures"
 }
 const p7 = portalCSS.split("/* p7 |")[1]?.split("/* p8 |")[0] ?? "";
 if (!html.includes('href="../content/"') || !contentHTML.includes('href="../courses/"') ||
-    !html.includes('<span>想學副本？</span><strong>PvE 內容專修 ↗</strong>') ||
+    !html.includes('<span>想學副本？</span><strong>副本攻略學院 ↗</strong>') ||
     !contentHTML.includes('<span>想練職業？</span><strong>職業養成學院 ↗</strong>') ||
-    !lectureHTML.includes('<span>想學副本？</span><strong>PvE 內容專修 ↗</strong>') ||
+    !lectureHTML.includes('<span>想學副本？</span><strong>副本攻略學院 ↗</strong>') ||
     !p7.includes("background:linear-gradient(110deg,#b7def3") ||
     !p7.includes('a[href$="/journal/"]') ||
     !p7.includes("body.page-academy .job{min-height:35px") ||
