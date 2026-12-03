@@ -1,0 +1,15 @@
+/* crystal-v1: shared destination-coded navigation glyph, not a separate click target. */
+.portal-crystal{--crystal-base:#75B4B5;--crystal-edge:#276D70;display:inline-block;vertical-align:middle;width:18px;height:18px;flex:0 0 auto;overflow:visible;pointer-events:none;transition:filter .18s ease,transform .18s ease}
+.portal-crystal[data-crystal-destination="career"]{--crystal-base:#75B4B5;--crystal-edge:#276D70}
+.portal-crystal[data-crystal-destination="pve"]{--crystal-base:#8FAD78;--crystal-edge:#396E4B}
+.portal-crystal[data-crystal-destination="collection"]{--crystal-base:#85BDBD;--crystal-edge:#316D74}
+.portal-crystal[data-crystal-destination="lore"]{--crystal-base:#B79BB7;--crystal-edge:#74558F}
+.portal-crystal[data-crystal-destination="external"]{--crystal-base:#C3AA79;--crystal-edge:#876B3C}
+.portal-crystal-l{width:46px;height:46px}
+.portal-crystal-m{width:28px;height:28px}
+.portal-crystal-s{width:18px;height:18px;vertical-align:-.2em}
+a:not(.review-portal) > .portal-crystal-s{margin-inline-start:3px}
+.library-shortcuts a > .portal-crystal-m{margin-inline-start:5px}
+a:hover .portal-crystal,a:focus-visible .portal-crystal,button:hover .portal-crystal,button:focus-visible .portal-crystal{filter:drop-shadow(0 0 3px var(--crystal-base));transform:translateY(-1px)}
+button.entrance .portal-crystal{opacity:.6}
+@media(prefers-reduced-motion:reduce){.portal-crystal{transition:none}a:hover .portal-crystal,a:focus-visible .portal-crystal,button:hover .portal-crystal,button:focus-visible .portal-crystal{transform:none}}

@@ -77,7 +77,7 @@ const readerCSS = await readFile(path.join(root,"pve/reader.css"),"utf8");
 const portalCSS = await readFile(path.join(root,"assets/library-portals.css"),"utf8");
 const contentHTML = await readFile(path.join(root,"pve/content/index.html"),"utf8");
 // The lecture catalogue is a child of the Job Academy, not another academy.
-for (const label of ["<h1>職業養成學院</h1>","<p class=\"eyebrow\">JOB ACADEMY</p>","從操作基礎到實戰應用，逐步建立對職業的理解。","id=\"lecture-index-heading\">職業養成講義</h2>",">返回學院入口 ↗</a>"]) {
+for (const label of ["<h1>職業養成學院</h1>","<p class=\"eyebrow\">JOB ACADEMY</p>","從操作基礎到實戰應用，逐步建立對職業的理解。","id=\"lecture-index-heading\">職業養成講義</h2>",">返回學院入口<svg class=\"portal-crystal portal-crystal-m\""]) {
   if (!lectureHTML.includes(label)) problems.push("Job lecture catalogue identity: "+label);
 }
 if (!contentHTML.includes('id="content-library-heading">副本攻略講義</h2>')) problems.push("Keep parallel lecture table names");
@@ -112,11 +112,25 @@ for (const [name, page] of [["academy",html],["content",contentHTML],["lectures"
   if (/data-learning-destination="journal"|href="[^"]*\/journal\/"/.test(page)) problems.push(name+": paused journal portal must remain absent");
   if (page.includes(">講義總索引 ↗</a>") || page.includes(">職業養成講義 ↗</a>")) problems.push(name+": independent lecture-index shortcut must remain removed");
 }
+// c1: crystal icons replace only cross-page portal arrows.
+for (const [name,page,count] of [["academy",html,1],["content",contentHTML,1],["lectures",lectureHTML,2]]) {
+  if ((page.match(/class="portal-crystal portal-crystal-m"/g)||[]).length !== count || !page.includes("portal-crystal.css?v=20261203-c1")) problems.push(name+": missing shared M crystal portals");
+}
+const homepage = await readFile(path.join(root,"index.html"),"utf8");
+if ((homepage.match(/class="portal-crystal portal-crystal-l"/g)||[]).length !== 6 || !homepage.includes("portal-crystal.css?v=20261203-c1")) problems.push("Homepage must use six L crystals");
+for (const file of ["pve/content/d029/index.html", "pve/courses/r001/index.html","pve/courses/r003/index.html","pve/courses/r005/index.html","pve/courses/r007/index.html","pve/courses/r014/index.html","pve/courses/r022/index.html"]) {
+  const page = await readFile(path.join(root,file),"utf8");
+  if (!page.includes("portal-crystal.css?v=20261203-c1") || !page.includes('class="portal-crystal portal-crystal-s"')) problems.push(file+": missing S crystal portals");
+  for (const a of page.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>[\s\S]*?<\/a>/g)) {
+    if (a[1].startsWith("#") && a[0].includes("portal-crystal")) problems.push(file+": same-page link must not use crystal");
+    if (!a[1].startsWith("#") && a[0].includes("↗")) problems.push(file+": old cross-page arrow remains");
+  }
+}
 const p7 = portalCSS.split("/* p7 |")[1]?.split("/* p8 |")[0] ?? "";
 if (!html.includes('href="../content/"') || !contentHTML.includes('href="../courses/"') ||
-    !html.includes('<span>想學副本？</span><strong>副本攻略學院 ↗</strong>') ||
-    !contentHTML.includes('<span>想練職業？</span><strong>職業養成學院‧入口 ↗</strong>') ||
-    !lectureHTML.includes('<span>想學副本？</span><strong>副本攻略學院 ↗</strong>') ||
+    !html.includes('<span>想學副本？</span><strong>副本攻略學院<svg class="portal-crystal portal-crystal-m"') ||
+    !contentHTML.includes('<span>想練職業？</span><strong>職業養成學院‧入口<svg class="portal-crystal portal-crystal-m"') ||
+    !lectureHTML.includes('<span>想學副本？</span><strong>副本攻略學院<svg class="portal-crystal portal-crystal-m"') ||
     !p7.includes("background:linear-gradient(110deg,#b7def3") ||
     !p7.includes('a[href$="/journal/"]') ||
     !p7.includes("body.page-academy .job{min-height:35px") ||
