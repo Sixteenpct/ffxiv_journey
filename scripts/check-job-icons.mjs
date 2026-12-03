@@ -60,7 +60,7 @@ if (!/class="[^"]*\blibrary-cross-portal\b[^"]*"/.test(lectureHTML) ||
     !lectureHTML.includes('href="../../content/"'))
   problems.push("Lecture-index PvE content portal is missing");
 
-if (!html.includes("<h1>職業養成學院</h1>")) problems.push("Academy H1 is missing");
+if (!html.includes("<h1>職業養成學院‧入口</h1>") || !html.includes(">JOB ACADEMY · ENTRANCE</p>")) problems.push("Academy H1 is missing");
 if (html.includes('class="job-picker"')) problems.push("Academy job choices must not be collapsed");
 if (!html.includes('id="job-learning"') || !html.includes('href="lectures/?job=') ||
     html.includes('href="lectures/"') || html.includes('id="lecture-index"') ||
@@ -77,7 +77,7 @@ const readerCSS = await readFile(path.join(root,"pve/reader.css"),"utf8");
 const portalCSS = await readFile(path.join(root,"assets/library-portals.css"),"utf8");
 const contentHTML = await readFile(path.join(root,"pve/content/index.html"),"utf8");
 // The lecture catalogue is a child of the Job Academy, not another academy.
-for (const label of ["<h1>職業養成講義</h1>","<p class=\"eyebrow\">JOB LECTURES</p>","從操作基礎到實戰應用，逐步建立對職業的理解。","id=\"lecture-index-heading\">職業養成講義</h2>",">返回職業養成學院 ↗</a>"]) {
+for (const label of ["<h1>職業養成學院</h1>","<p class=\"eyebrow\">JOB ACADEMY</p>","從操作基礎到實戰應用，逐步建立對職業的理解。","id=\"lecture-index-heading\">職業養成講義</h2>",">返回學院入口 ↗</a>"]) {
   if (!lectureHTML.includes(label)) problems.push("Job lecture catalogue identity: "+label);
 }
 if (!contentHTML.includes('id="content-library-heading">副本攻略講義</h2>')) problems.push("Keep parallel lecture table names");
@@ -115,7 +115,7 @@ for (const [name, page] of [["academy",html],["content",contentHTML],["lectures"
 const p7 = portalCSS.split("/* p7 |")[1]?.split("/* p8 |")[0] ?? "";
 if (!html.includes('href="../content/"') || !contentHTML.includes('href="../courses/"') ||
     !html.includes('<span>想學副本？</span><strong>副本攻略學院 ↗</strong>') ||
-    !contentHTML.includes('<span>想練職業？</span><strong>職業養成學院 ↗</strong>') ||
+    !contentHTML.includes('<span>想練職業？</span><strong>職業養成學院‧入口 ↗</strong>') ||
     !lectureHTML.includes('<span>想學副本？</span><strong>副本攻略學院 ↗</strong>') ||
     !p7.includes("background:linear-gradient(110deg,#b7def3") ||
     !p7.includes('a[href$="/journal/"]') ||
