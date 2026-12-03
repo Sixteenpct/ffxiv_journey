@@ -103,15 +103,15 @@ if (!expectedFlatColors.every(color => p8Rules.includes(color)) ||
     !p8Rules.includes('a[href$="/journal/"]') ||
     !p8Rules.includes("box-shadow:none") ||
     /(?:linear|radial|conic)-gradient|\.banner\b|body\.page-academy \.job\b/.test(p8Rules) ||
-    [html,contentHTML,lectureHTML].some(page => !page.includes("library-portals.css?v=20261203-p10")))
+    [html,contentHTML,lectureHTML].some(page => !page.includes("library-portals.css?v=20261203-p11")))
   problems.push("Approved flat A sky-blue/marshmallow-purple palette, including journal-page return buttons, is missing or unexpectedly changes layout");
 
 /* p9: all active navigation buttons must take color from their destination,
    never the page hosting them; old p8 visual rule is historical only. */
 const p9 = portalCSS.split("/* p9 |")[1] ?? "";
 const desiredColors = {
-  career:["#E2F3F0","#A7D2CB","#276D70","#D1EAE5","#88BEB4"],
-  pve:["#E5F1E7","#B5CFB7","#396E4B","#D6E9D9","#96B99B"],
+  career:["#D8F0F1","#95C9CE","#276D70","#C8E7E9","#7BB8BE"],
+  pve:["#E8EFD8","#B5C79B","#396E4B","#DCE7C6","#A0B67F"],
   journal:["#F1E5FB","#CDB4E7","#74558F","#EADAF8","#B896D4"]
 };
 for(const [destination,colors] of Object.entries(desiredColors)){

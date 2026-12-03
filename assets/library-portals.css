@@ -235,21 +235,21 @@
 }
 
 /* p9 | Destination identity is the single authority for navigation colors.
-   p10 (2026-12-03): academy green families replace the old blue/green palette.
+   p11 (2026-12-03): owner-selected A, cool teal and warm grass green.
    Flat, no shadow, same approved capsule geometry and T3 text. */
 .page-course-library [data-learning-destination="career"]{
-  --portal-bg:#E2F3F0;
-  --portal-border:#A7D2CB;
+  --portal-bg:#D8F0F1;
+  --portal-border:#95C9CE;
   --portal-text:#276D70;
-  --portal-hover-bg:#D1EAE5;
-  --portal-hover-border:#88BEB4;
+  --portal-hover-bg:#C8E7E9;
+  --portal-hover-border:#7BB8BE;
 }
 .page-course-library [data-learning-destination="pve"]{
-  --portal-bg:#E5F1E7;
-  --portal-border:#B5CFB7;
+  --portal-bg:#E8EFD8;
+  --portal-border:#B5C79B;
   --portal-text:#396E4B;
-  --portal-hover-bg:#D6E9D9;
-  --portal-hover-border:#96B99B;
+  --portal-hover-bg:#DCE7C6;
+  --portal-hover-border:#A0B67F;
 }
 .page-course-library [data-learning-destination="journal"]{
   --portal-bg:#F1E5FB;
