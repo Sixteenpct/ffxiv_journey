@@ -69,15 +69,15 @@ if (!html.includes('id="job-learning"') || !html.includes('href="lectures/?job='
 if (!lectureHTML.includes('id="job-course-filter"') || !lectureHTML.includes('id="job-course-rows"') ||
     !lectureHTML.includes('href="../r005/"') || !lectureHTML.includes('href="../r022/"'))
   problems.push("Separate lecture index lost its existing filter or course links");
-if (!/class="[^"]*\bacademy-toolbar\b[^"]*"/.test(html) || !html.includes('class="job-grid"') ||
+if (!/class="[^"]*\blibrary-cross-portal\b[^"]*"/.test(html) || !html.includes('class="job-grid"') ||
     html.indexOf('class="job-grid"') < html.indexOf('id="job-learning"'))
   problems.push("Academy must show the real career-selection grid beneath its compact navigation");
 const academyCSS = await readFile(path.join(root,"pve/courses/courses.css"),"utf8");
 const readerCSS = await readFile(path.join(root,"pve/reader.css"),"utf8");
 const portalCSS = await readFile(path.join(root,"assets/library-portals.css"),"utf8");
 const contentHTML = await readFile(path.join(root,"pve/content/index.html"),"utf8");
-const journalHTML = await readFile(path.join(root,"pve/journal/index.html"),"utf8");
-for (const [name, page] of [["academy",html],["content",contentHTML],["journal",journalHTML]]) {
+for (const [name, page] of [["academy",html],["content",contentHTML],["lectures",lectureHTML]]) {
+  if (/data-learning-destination="journal"|href="[^"]*\/journal\/"/.test(page)) problems.push(name+": paused journal portal must remain absent");
   if (page.includes(">講義總索引 ↗</a>")) problems.push(name+": independent lecture-index shortcut must remain removed");
 }
 const p7 = portalCSS.split("/* p7 |")[1]?.split("/* p8 |")[0] ?? "";
@@ -94,8 +94,7 @@ if (!html.includes('href="../content/"') || !contentHTML.includes('href="../cour
     p7.includes(".banner"))
   problems.push("Approved p7 B2/T3 capsule + marshmallow-purple journal or spacious compact academy layout missing; fixed hero must not be changed");
 
-/* p8: user-selected palette A is flat, across all four catalogue/journal pages.
-   The journal's own two return buttons must not keep the older blue-grey fill. */
+/* p8: preserve the approved palette CSS, including dormant journal styling for restoration. */
 const p8 = portalCSS.split("/* p8 |")[1]?.split("/* p9 |")[0] ?? "";
 const p8Rules = p8.replace(/\/\*[\s\S]*?\*\//g, "");
 const expectedFlatColors = ["#D5EFFB","#93C7DE","#245E7B","#F1E5FB","#CDB4E7","#74558F"];
@@ -104,10 +103,10 @@ if (!expectedFlatColors.every(color => p8Rules.includes(color)) ||
     !p8Rules.includes('a[href$="/journal/"]') ||
     !p8Rules.includes("box-shadow:none") ||
     /(?:linear|radial|conic)-gradient|\.banner\b|body\.page-academy \.job\b/.test(p8Rules) ||
-    [html,contentHTML,lectureHTML,journalHTML].some(page => !page.includes("library-portals.css?v=20261013-p9")))
+    [html,contentHTML,lectureHTML].some(page => !page.includes("library-portals.css?v=20261013-p9")))
   problems.push("Approved flat A sky-blue/marshmallow-purple palette, including journal-page return buttons, is missing or unexpectedly changes layout");
 
-/* p9: all nine navigation buttons must take color from their destination,
+/* p9: all active navigation buttons must take color from their destination,
    never the page hosting them; old p8 visual rule is historical only. */
 const p9 = portalCSS.split("/* p9 |")[1] ?? "";
 const desiredColors = {
@@ -122,10 +121,9 @@ for(const [destination,colors] of Object.entries(desiredColors)){
   }
 }
 const mapping = [
-  ["academy",html,[["pve","../content/"],["journal","../journal/"]]],
-  ["content",contentHTML,[["career","../courses/"],["journal","../journal/"]]],
-  ["lectures",lectureHTML,[["pve","../../content/"],["career","../"],["journal","../../journal/"]]],
-  ["journal",journalHTML,[["career","../courses/"],["pve","../content/"]]]
+  ["academy",html,[["pve","../content/"]]],
+  ["content",contentHTML,[["career","../courses/"]]],
+  ["lectures",lectureHTML,[["pve","../../content/"],["career","../"]]]
 ];
 for(const [pageName,page,expected] of mapping){
   const actual = [...page.matchAll(/<a\b[^>]*data-learning-destination="([^"]+)"[^>]*href="([^"]+)"[^>]*>/g)].map(m=>[m[1],m[2]]);
