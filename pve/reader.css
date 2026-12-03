@@ -465,3 +465,27 @@ html{scrollbar-gutter:stable}
 .breadcrumbs .breadcrumb-academy{color:var(--academy-crumb-color)}
 .breadcrumbs a.breadcrumb-academy:is(:hover,:focus-visible){color:var(--academy-crumb-color);background:var(--academy-crumb-tint);text-decoration:none}
 .breadcrumbs a.breadcrumb-academy:focus-visible{outline:2px solid var(--academy-crumb-color);outline-offset:2px}
+
+/* h1: academy header colors, independent of fixed banner geometry and role illustrations. */
+body:is(.page-academy,.page-lecture-index){
+  --academy-header-start:#D8F0F1;
+  --academy-header-mid:#E7F5F3;
+  --academy-header-end:#F5F8EF;
+  --academy-header-border:#95C9CE;
+  --academy-header-ink:#276D70;
+  --academy-header-description:#416765;
+}
+body.page-content-library{
+  --academy-header-start:#E8EFD8;
+  --academy-header-mid:#F1F6E5;
+  --academy-header-end:#FAF7E9;
+  --academy-header-border:#B5C79B;
+  --academy-header-ink:#396E4B;
+  --academy-header-description:#4C6650;
+}
+body:is(.page-academy,.page-lecture-index,.page-content-library) > header.top{
+  background:linear-gradient(106deg,var(--academy-header-start) 0%,var(--academy-header-mid) 55%,var(--academy-header-end) 100%);
+  border-color:var(--academy-header-border);
+}
+body:is(.page-academy,.page-lecture-index,.page-content-library) > header.top .banner :is(.eyebrow,h1){color:var(--academy-header-ink)}
+body:is(.page-academy,.page-lecture-index,.page-content-library) > header.top .banner .description{color:var(--academy-header-description)}
