@@ -458,3 +458,10 @@ body.page-ninja .top .banner .description{
    short, non-scrolling Job Atlas. Reserve that gutter on both pages.
    The same rule leaves banner height, fonts and cards entirely untouched. */
 html{scrollbar-gutter:stable}
+
+/* b1: academy breadcrumb segment follows the destination palette; job role colors remain separate. */
+.breadcrumbs .breadcrumb-career{--academy-crumb-color:#276D70;--academy-crumb-tint:#D8F0F1}
+.breadcrumbs .breadcrumb-duty{--academy-crumb-color:#396E4B;--academy-crumb-tint:#E8EFD8}
+.breadcrumbs .breadcrumb-academy{color:var(--academy-crumb-color)}
+.breadcrumbs a.breadcrumb-academy:is(:hover,:focus-visible){color:var(--academy-crumb-color);background:var(--academy-crumb-tint);text-decoration:none}
+.breadcrumbs a.breadcrumb-academy:focus-visible{outline:2px solid var(--academy-crumb-color);outline-offset:2px}

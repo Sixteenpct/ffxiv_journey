@@ -138,11 +138,10 @@
 /* t3: the native title link and the entire data row replace the reading-button column. */
 :is(.page-lecture-index,.page-content-library) .course-table tbody tr.is-clickable{cursor:pointer}
 :is(.page-lecture-index,.page-content-library) .course-table tbody a.course-row-link{
-  color:inherit;text-decoration:underline;text-decoration-color:var(--catalog-border);
-  text-underline-offset:3px;
+  color:inherit;text-decoration:none;
 }
 :is(.page-lecture-index,.page-content-library) .course-table tbody tr:is(:hover,:focus-within) a.course-row-link{
-  text-decoration-color:currentColor;
+  text-decoration:none;
 }
 :is(.page-lecture-index,.page-content-library) .course-table tbody a.course-row-link:focus-visible{
   outline:2px solid var(--catalog-text);outline-offset:2px;
