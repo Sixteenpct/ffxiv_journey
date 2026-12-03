@@ -476,9 +476,9 @@ body:is(.page-academy,.page-lecture-index){
   --academy-header-description:#416765;
 }
 body.page-content-library{
-  --academy-header-start:#E8EFD8;
-  --academy-header-mid:#F1F6E5;
-  --academy-header-end:#FAF7E9;
+  --academy-header-start:#E1ECCB;
+  --academy-header-mid:#EEF5DF;
+  --academy-header-end:#FAF3E3;
   --academy-header-border:#B5C79B;
   --academy-header-ink:#396E4B;
   --academy-header-description:#4C6650;

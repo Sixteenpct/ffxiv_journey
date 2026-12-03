@@ -1,6 +1,7 @@
 /* Content manuals share approved reading dimensions; imagery follows the dungeon. */
 body.page-content-lesson::before{background:linear-gradient(105deg,rgba(239,244,241,.86),rgba(245,246,238,.84)),url('../courses/r005/media/promo-1.png') center/cover no-repeat}
-body.page-content-lesson .reading-masthead .top{background:linear-gradient(90deg,#203F2BED 0%,#396E4B99 58%,#396E4B55 100%),url('../courses/r005/media/promo-4.png') center/cover no-repeat}
+/* Each duty lecture uses its original header photograph without a color overlay. */
+body.page-d029 .reading-masthead .top{background:url('../courses/r005/media/promo-4.png') center/cover no-repeat}
 .page-content-lesson .survival-panels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
 .page-content-lesson .survival-panels>div{padding:13px 12px;border:1px solid #cddfe5;border-radius:7px;background:linear-gradient(110deg,#eff7fa,#fafcfb);min-width:0}
 .page-content-lesson .survival-panels h3{margin:0 0 8px;font-size:17px;color:#526f7e}
