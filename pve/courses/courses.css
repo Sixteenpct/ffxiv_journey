@@ -103,7 +103,7 @@
   --catalog-hover:#C8E7E9;
   --catalog-hover-border:#7BB8BE;
   --catalog-stripe:#F3FAFA;
-  --catalog-row-hover:#E9F6F6;
+  --catalog-row-hover:#BFE3E7;
   --catalog-grid:#C6E0E2;
   --catalog-shadow:#276D7010;
 }
@@ -114,7 +114,7 @@
   --catalog-hover:#DCE7C6;
   --catalog-hover-border:#A0B67F;
   --catalog-stripe:#F6F9EE;
-  --catalog-row-hover:#EFF5E3;
+  --catalog-row-hover:#D5E3B8;
   --catalog-grid:#D4DFC0;
   --catalog-shadow:#396E4B10;
 }
@@ -131,7 +131,8 @@
 :is(.page-lecture-index,.page-content-library) .course-table thead{background:var(--catalog-bg);color:var(--catalog-text)}
 :is(.page-lecture-index,.page-content-library) .course-table :is(th,td){border-color:var(--catalog-grid)}
 :is(.page-lecture-index,.page-content-library) .course-table tbody tr:nth-child(even):not([hidden]){background:var(--catalog-stripe)}
-:is(.page-lecture-index,.page-content-library) .course-table tbody tr:not([hidden]):hover{background:var(--catalog-row-hover)}
+:is(.page-lecture-index,.page-content-library) .course-table tbody tr:not([hidden]):hover,
+:is(.page-lecture-index,.page-content-library) .course-table tbody tr:not([hidden]):hover > *{background:var(--catalog-row-hover)}
 :is(.page-lecture-index,.page-content-library) .course-table tbody th{color:var(--catalog-text)}
 :is(.page-lecture-index,.page-content-library) .column-filter select{border-color:var(--catalog-border);color:var(--catalog-text)}
 :is(.page-lecture-index,.page-content-library) .column-filter select:focus-visible,
