@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="故事分館｜典籍徽章">
+  <g fill="none" stroke="#B8AE96" stroke-linecap="round">
+    <circle cx="80" cy="80" r="70" stroke-width="1.8"/>
+    <circle cx="80" cy="80" r="64" stroke-width="1.3" opacity=".85"/>
+  </g>
+  <g fill="#FBF8F0"><circle cx="80" cy="10" r="7.8"/><circle cx="80" cy="150" r="7.8"/><circle cx="10" cy="80" r="5"/><circle cx="150" cy="80" r="5"/></g>
+  <path d="M80 3 Q81.5 8.5 87 10 Q81.5 11.5 80 17 Q78.5 11.5 73 10 Q78.5 8.5 80 3Z" fill="#B1A48A"/><path d="M80 143 Q81.5 148.5 87 150 Q81.5 151.5 80 157 Q78.5 151.5 73 150 Q78.5 148.5 80 143Z" fill="#B1A48A"/><path d="M10 75.6 Q11.5 78.5 14.4 80 Q11.5 81.5 10 84.4 Q8.5 81.5 5.6 80 Q8.5 78.5 10 75.6Z" fill="#B1A48A"/><path d="M150 75.6 Q151.5 78.5 154.4 80 Q151.5 81.5 150 84.4 Q148.5 81.5 145.6 80 Q148.5 78.5 150 75.6Z" fill="#B1A48A"/>
+  <path d="M54 49Q62 35 73 33M87 33Q98 35 106 49" fill="none" stroke="#C7A386" stroke-width="2" stroke-linecap="round"/>
+  <path d="M80 31 Q81.5 41.5 92 43 Q81.5 44.5 80 55 Q78.5 44.5 68 43 Q78.5 41.5 80 31Z" fill="#B9959D"/><path d="M40 43.7 Q41.5 46.5 44.3 48 Q41.5 49.5 40 52.3 Q38.5 49.5 35.7 48 Q38.5 46.5 40 43.7Z" fill="#B9959D"/><path d="M120 43.7 Q121.5 46.5 124.3 48 Q121.5 49.5 120 52.3 Q118.5 49.5 115.7 48 Q118.5 46.5 120 43.7Z" fill="#B9959D"/>
+  <path d="M80 68Q56 54 35 60L32 101Q56 98 80 114Q104 98 128 101L125 60Q104 54 80 68Z" fill="#775D76" stroke="#775D76" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M80 67Q62 52 38 57V94Q62 89 80 107Q98 89 122 94V57Q98 52 80 67Z" fill="#FBF7EF" stroke="#775D76" stroke-width="1.9" stroke-linejoin="round"/>
+  <path d="M80 67V107M46 67Q61 65 73 74M46 76Q61 74 73 83M46 85Q61 83 73 92M87 74Q99 65 114 67M87 83Q99 74 114 76M87 92Q99 83 114 85" stroke="#A28393" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+  <g fill="#B99A9D"><path d="M73 124Q56 125 46 115Q62 113 73 124Z"/><path d="M73 126Q62 134 53 129Q63 122 73 126Z"/><path d="M87 124Q104 125 114 115Q98 113 87 124Z"/><path d="M87 126Q98 134 107 129Q97 122 87 126Z"/></g><path d="M80 121 Q81.5 125.5 86 127 Q81.5 128.5 80 133 Q78.5 128.5 74 127 Q78.5 125.5 80 121Z" fill="#B9959D"/>
+</svg>

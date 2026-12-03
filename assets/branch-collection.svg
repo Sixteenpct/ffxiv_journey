@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="收藏分館｜水晶徽章">
+  <g fill="none" stroke="#B8AE96" stroke-linecap="round">
+    <circle cx="80" cy="80" r="70" stroke-width="1.8"/>
+    <circle cx="80" cy="80" r="64" stroke-width="1.3" opacity=".85"/>
+  </g>
+  <g fill="#FBF8F0"><circle cx="80" cy="10" r="7.8"/><circle cx="80" cy="150" r="7.8"/><circle cx="10" cy="80" r="5"/><circle cx="150" cy="80" r="5"/></g>
+  <path d="M80 3 Q81.5 8.5 87 10 Q81.5 11.5 80 17 Q78.5 11.5 73 10 Q78.5 8.5 80 3Z" fill="#B1A48A"/><path d="M80 143 Q81.5 148.5 87 150 Q81.5 151.5 80 157 Q78.5 151.5 73 150 Q78.5 148.5 80 143Z" fill="#B1A48A"/><path d="M10 75.6 Q11.5 78.5 14.4 80 Q11.5 81.5 10 84.4 Q8.5 81.5 5.6 80 Q8.5 78.5 10 75.6Z" fill="#B1A48A"/><path d="M150 75.6 Q151.5 78.5 154.4 80 Q151.5 81.5 150 84.4 Q148.5 81.5 145.6 80 Q148.5 78.5 150 75.6Z" fill="#B1A48A"/>
+  <g stroke="#C8A57D" stroke-width="2.6" stroke-linecap="round" fill="none"><path d="M51 48L44 41M44 61L35 58M109 48L116 41M116 61L125 58"/></g>
+  <g stroke="#518D92" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M80 32L103 69L80 108L57 69Z" fill="#86B9B8"/>
+    <path d="M80 32L80 62L57 69Z" fill="#C6E3DD" stroke="none"/>
+    <path d="M80 32L103 69L80 62Z" fill="#77ADAE" stroke="none"/>
+    <path d="M57 69L80 62L90 70L80 108Z" fill="#9DD0CA" stroke="none"/>
+    <path d="M103 69L90 70L80 108Z" fill="#4D9397" stroke="none"/>
+    <path d="M80 62L90 70L80 76L57 69Z" fill="#A9D5D0" stroke="none"/>
+    <path d="M80 32L80 62L57 69L80 108L103 69L80 32Z" fill="none"/>
+    <path d="M80 38V59" stroke="#F1FAF4" stroke-width="1.8" stroke-linecap="round"/>
+  </g>
+  <g fill="#97B8A9">
+    <g><path d="M49 113Q34 105 28 86" fill="none" stroke="#97B8A9" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M32 99Q19 94 25 76Q36 84 32 99Z"/><path d="M37 104Q34 91 43 85Q47 97 37 104Z"/>
+      <path d="M45 112Q29 112 24 101Q37 100 45 112Z"/></g>
+    <g transform="translate(160 0) scale(-1 1)"><path d="M49 113Q34 105 28 86" fill="none" stroke="#97B8A9" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M32 99Q19 94 25 76Q36 84 32 99Z"/><path d="M37 104Q34 91 43 85Q47 97 37 104Z"/>
+      <path d="M45 112Q29 112 24 101Q37 100 45 112Z"/></g>
+  </g><g fill="#91B6A7"><path d="M44 116L36 119L40 125L37 131L52 127L53 118Z"/><path d="M116 116L124 119L120 125L123 131L108 127L107 118Z"/><path d="M45 115Q80 107 115 115L112 131Q80 124 48 131Z" stroke="#FBF8F0" stroke-width="1.5"/></g><path d="M80 114.2 Q81.5 118.5 85.8 120 Q81.5 121.5 80 125.8 Q78.5 121.5 74.2 120 Q78.5 118.5 80 114.2Z" fill="#FBF8F0"/>
+</svg>
