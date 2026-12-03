@@ -433,3 +433,7 @@ D029 曲名改為「銀淚（Silver Tears）」；來源以物品 ID 16817 對�
 ## 2026-10-13｜首頁顯示字體升級（獨立微型 checkpoint）
 - 根據本人現有首頁截圖，原全站入口字重／字族太像一般 UI；在 `index.html` 加入 Google Fonts Cinzel＋Noto Serif TC 並於內嵌 CSS 最後使用有限的 display font selectors。Cinzel 用於首頁英文字標、Noto Serif TC 用於中文主標／分館／六入口標題；內文與資訊性小字仍沿用原 sans。
 - 加入 `fonts.googleapis.com`／`fonts.gstatic.com` preconnect、`display=swap`，提供未載入情境 fallback。不提交 font files，也不覆蓋三館幾何、背景照片、SVG、色卡、連結路由、footer／favicon；字級／行高／版面高度均維持。核對補入前後除字型載入標籤與 CSS 尾段外 index body 完全一致。
+
+## 2026-12-03｜戰鬥領域 favicon 雙系列（本人核准）
+- 職業養成學院已沿用職業講義的青綠忍者徽記（#276D70）；本輪新增森林綠雙劍 SVG（#396E4B），由內容專修入口與 D029 共用。圖形、圓角及圓環依核准預覽，不改舊藍色資產以免影響講義總索引與課堂紀事。
+- 更新 favicon 檢查器及 canonical 規則，後續內容講義沿用森林綠雙劍。Header、傳送門、正文、其餘頁面均不改。

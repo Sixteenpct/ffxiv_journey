@@ -8,6 +8,7 @@
 ## 全站瀏覽器分頁小圖示（favicon）｜硬規則
 - LiouLiou 所稱「瀏覽器縮圖」指瀏覽器分頁、書籤可辨識的 favicon，不可留下預設無圖示狀態。**從現在起新建的每一個公開 HTML 頁面**，都必須在 `<head>` 明確加入 `<link rel="icon" type="image/svg+xml" href="...">` 並設定正確的相對路徑；搬家、改版、移動目錄也要一併驗收。不得僅替總首頁設定。
 - 依分館／主題挑選有辨識度的小圖示：主要入口可沿用分館 icon，獨立職業或內容頁優先使用主題專屬 favicon。SVG 優先使用本站 `assets/` 的自有靜態檔；既有頁面採有效 inline SVG favicon 可保留，避免不穩定的外站依賴。
+- 2026-12-03 本人核准：戰鬥領域 favicon 分為兩系列。職業養成學院及職業講義共用 `assets/favicon-ninja.svg`（青綠 #276D70）；PvE 內容專修入口及所有副本／內容講義共用 `assets/favicon-content.svg`（森林綠 #396E4B、淺綠細圓環 #C3E4B5、奶油白簡潔雙劍 #FFF3D8）。保持 64px viewBox、16px 圓角、2.5px 圓環，優先確保 16px 縮圖辨識，不加裝飾。此規則覆寫舊內容專修 favicon 裁決；講義總索引、課堂紀事、Header 及傳送門不在本次修改範圍。
 - 發布之前**必跑 `node scripts/check-favicons.mjs`**（無需安裝 npm 依賴），確認所有 `*.html` 均有 icon 且本地檔案路徑存在。發布後再讀回網頁 `<head>` 與圖示 URL；不能只因 Git 提交成功就宣稱瀏覽器縮圖正常。若有漏項先修復，不帶病交付。
 - 這是 Git canonical 的永久網頁施工要求；不可因模型記憶或換聊天消失。社群分享預覽 `og:image` 與分頁 favicon 是不同東西，不得混稱已完成。
 

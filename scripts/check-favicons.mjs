@@ -49,7 +49,14 @@ for (const file of htmlFiles) {
   // Owner's fixed rule: every job lesson uses the approved ninja favicon.
   const body = html.match(/<body\b[^>]*>/i)?.[0] ?? "";
   const classes = attr(body, "class").split(/\s+/);
-  if (classes.includes("page-course") && !classes.includes("page-content-lesson")) {
+  // Owner's 2026-12-03 rule: content library and all content lessons share the forest-green swords.
+  const rel = path.relative(root, file).split(path.sep).join("/");
+  if (rel === "pve/content/index.html" || rel.startsWith("pve/content/") || classes.includes("page-content-lesson")) {
+    const expected = path.join(root, "assets", "favicon-content.svg");
+    const matches = iconTags.some(tag => path.resolve(path.dirname(file), attr(tag, "href").split(/[?#]/, 1)[0]) === expected);
+    if (!matches) failed.push(rel + " (content pages must use approved forest-green swords favicon)");
+  }
+  if (rel === "pve/courses/index.html" || (classes.includes("page-course") && !classes.includes("page-content-lesson"))) {
     const expected = path.join(root, "assets", "favicon-ninja.svg");
     const matches = iconTags.some(tag => path.resolve(path.dirname(file), attr(tag, "href").split(/[?#]/, 1)[0]) === expected);
     if (!matches) failed.push(path.relative(root, file) + " (job lesson must use approved ninja favicon)");
