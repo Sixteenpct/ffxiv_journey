@@ -56,10 +56,10 @@ for (const file of htmlFiles) {
     const matches = iconTags.some(tag => path.resolve(path.dirname(file), attr(tag, "href").split(/[?#]/, 1)[0]) === expected);
     if (!matches) failed.push(rel + " (content pages must use approved forest-green swords favicon)");
   }
-  if (rel === "pve/courses/index.html" || (classes.includes("page-course") && !classes.includes("page-content-lesson"))) {
+  if (rel.startsWith("pve/courses/") || (classes.includes("page-course") && !classes.includes("page-content-lesson"))) {
     const expected = path.join(root, "assets", "favicon-ninja.svg");
     const matches = iconTags.some(tag => path.resolve(path.dirname(file), attr(tag, "href").split(/[?#]/, 1)[0]) === expected);
-    if (!matches) failed.push(path.relative(root, file) + " (job lesson must use approved ninja favicon)");
+    if (!matches) failed.push(path.relative(root, file) + " (job academy, index and lessons must use approved ninja favicon)");
   }
 }
 if (!htmlFiles.length) {
