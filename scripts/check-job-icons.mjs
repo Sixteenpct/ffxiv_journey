@@ -103,20 +103,22 @@ if (!expectedFlatColors.every(color => p8Rules.includes(color)) ||
     !p8Rules.includes('a[href$="/journal/"]') ||
     !p8Rules.includes("box-shadow:none") ||
     /(?:linear|radial|conic)-gradient|\.banner\b|body\.page-academy \.job\b/.test(p8Rules) ||
-    [html,contentHTML,lectureHTML].some(page => !page.includes("library-portals.css?v=20261013-p9")))
+    [html,contentHTML,lectureHTML].some(page => !page.includes("library-portals.css?v=20261203-p10")))
   problems.push("Approved flat A sky-blue/marshmallow-purple palette, including journal-page return buttons, is missing or unexpectedly changes layout");
 
 /* p9: all active navigation buttons must take color from their destination,
    never the page hosting them; old p8 visual rule is historical only. */
 const p9 = portalCSS.split("/* p9 |")[1] ?? "";
 const desiredColors = {
-  career:["#DDF5EC","#A7D2BF","#2F6C58"],
-  pve:["#CFEAFB","#8FC2DD","#245F7A"],
-  journal:["#F1E5FB","#CDB4E7","#74558F"]
+  career:["#E2F3F0","#A7D2CB","#276D70","#D1EAE5","#88BEB4"],
+  pve:["#E5F1E7","#B5CFB7","#396E4B","#D6E9D9","#96B99B"],
+  journal:["#F1E5FB","#CDB4E7","#74558F","#EADAF8","#B896D4"]
 };
 for(const [destination,colors] of Object.entries(desiredColors)){
-  if(!p9.includes('data-learning-destination="'+destination+'"') ||
-     colors.some(color => !p9.includes(color))){
+  const selector = '.page-course-library [data-learning-destination="'+destination+'"]{';
+  const block = p9.split(selector)[1]?.split("}")[0] ?? "";
+  const keys = ["bg","border","text","hover-bg","hover-border"];
+  if(!block || colors.some((color,i) => !block.includes("--portal-"+keys[i]+":"+color+";"))){
     problems.push("Incorrect/missing destination color tokens: "+destination);
   }
 }

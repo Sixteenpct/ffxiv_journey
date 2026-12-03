@@ -235,20 +235,21 @@
 }
 
 /* p9 | Destination identity is the single authority for navigation colors.
+   p10 (2026-12-03): academy green families replace the old blue/green palette.
    Flat, no shadow, same approved capsule geometry and T3 text. */
 .page-course-library [data-learning-destination="career"]{
-  --portal-bg:#DDF5EC;
-  --portal-border:#A7D2BF;
-  --portal-text:#2F6C58;
-  --portal-hover-bg:#CFEEE1;
-  --portal-hover-border:#8BC6AA;
+  --portal-bg:#E2F3F0;
+  --portal-border:#A7D2CB;
+  --portal-text:#276D70;
+  --portal-hover-bg:#D1EAE5;
+  --portal-hover-border:#88BEB4;
 }
 .page-course-library [data-learning-destination="pve"]{
-  --portal-bg:#CFEAFB;
-  --portal-border:#8FC2DD;
-  --portal-text:#245F7A;
-  --portal-hover-bg:#BFE1F6;
-  --portal-hover-border:#70B2D3;
+  --portal-bg:#E5F1E7;
+  --portal-border:#B5CFB7;
+  --portal-text:#396E4B;
+  --portal-hover-bg:#D6E9D9;
+  --portal-hover-border:#96B99B;
 }
 .page-course-library [data-learning-destination="journal"]{
   --portal-bg:#F1E5FB;
