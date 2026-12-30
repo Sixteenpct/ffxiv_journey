@@ -1,6 +1,6 @@
 # 工程開機入口
 狀態：CURRENT / WEB SOURCE AUTHORITY
-本 repo 是 FF14 Journey 全系列公開網頁原始碼與 Pages 的唯一主庫。先讀 README.md → DEVELOPMENT.md，再按任務讀相關分館程式，不掃全部資料。
+本 repo 是 FFXIV Journey 全系列公開網頁原始碼與 Pages 的唯一主庫。先讀 README.md → DEVELOPMENT.md，再按任務讀相關分館程式，不掃全部資料。
 嚴禁將 Collection／PvE／Lore 私人資料整包複製到此公開 repo；資料主來源保留原處。工坊既有私人測試的取檔規則見 DEVELOPMENT.md。
 所有後續網頁修改直接在此 repo 完成；不要復活 ffxiv_collection/docs/ 或維護 ffxiv_workbench 第二份功能程式。
 本人要求直接施工時，先實際探查並使用 GitHub 讀寫能力，不得未確認工具便宣稱無法寫入，也不得把已授權施工轉交本人手動貼 patch。若實際工具呼叫失敗，依錯誤重試或清楚回報具體阻礙。
@@ -47,7 +47,7 @@
 - 這是 Git canonical 的永久網頁施工要求；不可因模型記憶或換聊天消失。社群分享預覽 `og:image` 與分頁 favicon 是不同東西，不得混稱已完成。
 
 ## 全站頁尾一致性｜硬規則
-- **所有 FF14 Journey 網站公開 HTML 頁面**的 footer 必須忠於 Journey 入口網站和素材製作工坊的正式三行小字樣式：`footer-credit`／`footer-brand`／`footer-rights`，順序不變；信用與商標聲明不能省略。底部置中、低彩度、間距精簡，不得因頁面正文、表格、卡片字級調整而被放大。
+- **所有 FFXIV Journey 網站公開 HTML 頁面**的 footer 必須忠於 Journey 入口網站和素材製作工坊的正式三行小字樣式：`footer-credit`／`footer-brand`／`footer-rights`，順序不變；信用與商標聲明不能省略。底部置中、低彩度、間距精簡，不得因頁面正文、表格、卡片字級調整而被放大。
 - 新館／新職業／新課程頁一律採 `<footer class="site-footer">...`，並引用 `assets/site-footer.css`（依頁深度使用正確相對路徑）；此檔以入口／工坊共同規格 11.48px（手機 10px）、第三行 10px 為 canonical。入口首頁和既有工坊已有同等樣式，保持原有 CSS，不因共享樣式而冒險重構既有功能。
 - 每次增修 HTML 或 footer 必須執行 `node scripts/check-site-footers.mjs` 和現行 favicon 檢查，確認三行內容、標籤、後續頁面對共用樣式的有效引用。再讀回 Git 與 Pages 驗證，不可只說「已規定」卻沒實作。
 
@@ -290,7 +290,7 @@ D029 曲名改為「銀淚（Silver Tears）」；來源以物品 ID 16817 對�
 - 職業目錄新增主題、關鍵字與同步篩選；保留21職分類及 job URL。內容目錄搜尋與版本共同篩選，結果數與重置共用 assets/library-search.css／library.js。關鍵字是目錄搜尋，不是講義正文全文搜尋。
 - 課堂紀事獨立 pve/journal/ 清單，目前 0 篇；只有逐篇本人核准收錄與同版公開同意的文章才可進公開 Git。不得自動搬入私人進度／完成日期／問答／撤回心得。
 - 正式文章及索引欄位核准指紋由 scripts/build-journal.mjs 驗證；提交前必跑，不能只填 approved 欄位代替本人核准。完整資料邊界與流程見 docs/LEARNING_LIBRARY_DESIGN.md。
-- FF14 與 Dev Garden 工作技術學習完全分離；本期僅前者查閱層施工，後者仍私有，下一階段才建私人介面。六堂職業講義及 D029 正文／圖解不改。
+- FFXIV 與 Dev Garden 工作技術學習完全分離；本期僅前者查閱層施工，後者仍私有，下一階段才建私人介面。六堂職業講義及 D029 正文／圖解不改。
 
 
 ## 2026-10-12｜本人核准清除舊轉址（覆寫歷史相容規則）
@@ -327,7 +327,7 @@ D029 曲名改為「銀淚（Silver Tears）」；來源以物品 ID 16817 對�
 - 僅修改這九個既有導覽連結的識別屬性及 CSS cache query `?v=20261013-p9`；網址、新分頁、已開放講義、21 職業與篩選、紀事索引／公開核准規則保持。CSS p9 只覆寫顏色與 hover/focus，不改任何排版尺寸，**尤其嚴禁改已核定的橫幅高度**；職能配色、職業按鈕大小與間距、footer 不變。回歸檢查須驗證九個入口的 href／目的地／HEX 三色一致，並讀回 Git 與 Pages。
 
 ## 2026-10-13｜Journey 首頁字體分層：古典書庫 Display＋清晰內文（首頁限定）
-- 本人要求入口首頁換成更有氣質的字體；僅 `index.html` 的 typographic display 實施，沒有重設版面或改 PVE／Collection／Lore 內頁。英文 `FF14 Journey`／`Collection`／`PvE`／`Lore` 標題指定 **Cinzel 700**；中文首頁 `冒險者百科書庫`、三座分館名、六個入口標題指定 **Noto Serif TC**（主題 600／分館與入口 700）。透過 Google Fonts CSS 載入（`display=swap`、雙域 preconnect），並為英文／繁中各設 fallback。
+- 本人要求入口首頁換成更有氣質的字體；僅 `index.html` 的 typographic display 實施，沒有重設版面或改 PVE／Collection／Lore 內頁。英文 `FFXIV Journey`／`Collection`／`PvE`／`Lore` 標題指定 **Cinzel 700**；中文首頁 `冒險者百科書庫`、三座分館名、六個入口標題指定 **Noto Serif TC**（主題 600／分館與入口 700）。透過 Google Fonts CSS 載入（`display=swap`、雙域 preconnect），並為英文／繁中各設 fallback。
 - 原本主要說明文字、入口說明、頁尾及功能性 UI 仍為清晰無襯線字體；`wordmark`、`identity h1`、`english`、`branch h2`、`entry-name` 的原字級、行高及顏色不變，僅指定字族、字重、少量字距。**首頁香檳金橫幅高度、三館尺寸／配色／間距、卡片按鈕尺寸與連結／未開通提示、footer／favicon 完全不動**。中文字型網路不可用時保留系統字體回退，不因遠端字型失效導致介面功能失效。
 - 此排版只作本次首頁修飾；不要擅自將字型變更擴及職業教材或各工具工作台。桌面 27／24 吋與窄窗仍須關注字型載入後是否意外換行、首頁首屏可見性。 
 

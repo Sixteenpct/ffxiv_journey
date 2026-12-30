@@ -1,8 +1,8 @@
-# FF14 Journey｜冒險者百科書庫
+# FFXIV Journey｜冒險者百科書庫
 
 網站：https://sixteenpct.github.io/ffxiv_journey/
 
-本 repo 是 **所有 FF14 Journey 公開網頁原始碼的唯一維護主庫與發布庫**。直接修改這裡，GitHub Pages 從 main 根目錄發布，不再從 Collection 複製一份前端。
+本 repo 是 **所有 FFXIV Journey 公開網頁原始碼的唯一維護主庫與發布庫**。直接修改這裡，GitHub Pages 從 main 根目錄發布，不再從 Collection 複製一份前端。
 
 | 網頁 | 原始碼 |
 | --- | --- |

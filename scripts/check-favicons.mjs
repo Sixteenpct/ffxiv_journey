@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * FF14 Journey: every public HTML document must carry a real browser favicon.
+ * FFXIV Journey: every public HTML document must carry a real browser favicon.
  * Run: node scripts/check-favicons.mjs
  * No third-party dependencies.
  */

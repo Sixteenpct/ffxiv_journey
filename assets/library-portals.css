@@ -1,4 +1,4 @@
-/* FF14 Journey · compact learning utility bar: single desktop row, natural mobile wrap.
+/* FFXIV Journey · compact learning utility bar: single desktop row, natural mobile wrap.
    The academy's 21 approved job cards remain unchanged. */
 .page-course-library .library-intro{
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;

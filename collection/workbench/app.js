@@ -199,7 +199,7 @@ $('template-download').addEventListener('click',async()=>{
  const button=$('template-download');if(button.disabled)return;button.disabled=true;
  try{
   const result=await atlasWorkbook({});
-  downloadBlob('FF14_製作圖鑑主控台_空白模板.xlsx',result.blob);
+  downloadBlob('FFXIV_製作圖鑑主控台_空白模板.xlsx',result.blob);
   notify('已下載完整空白模板：'+fmt(result.recipeCount)+' 筆製作筆記、'+fmt(result.unlockCount)+' 筆永久收藏，全部未登錄。');
  }catch(err){notify('無法下載空白模板：'+err.message,true);}
  finally{button.disabled=false;}
@@ -210,7 +210,7 @@ $('collection-export').addEventListener('click',async()=>{
   if(storageBlocked)throw Error('原始存檔讀取失敗，請先使用資料備份功能還原。');
   const result=await atlasWorkbook(state.completion);
   const date=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replace(/\D/g,'');
-  downloadBlob('FF14_製作圖鑑主控台_進度匯出_'+date+'.xlsx',result.blob);
+  downloadBlob('FFXIV_製作圖鑑主控台_進度匯出_'+date+'.xlsx',result.blob);
   notify('已匯出完整製作圖鑑 '+fmt(result.recipeCount)+' 筆、永久收藏 '+fmt(result.unlockCount)+' 筆。');
  }catch(err){notify('Excel 匯出失敗：'+err.message,true);}
  finally{btn.disabled=false;}

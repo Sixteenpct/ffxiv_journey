@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/** Validate common FF14 Journey footer markup and shared stylesheet usage. */
+/** Validate common FFXIV Journey footer markup and shared stylesheet usage. */
 import { access, readFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -29,7 +29,7 @@ for (const file of pages) {
   if (offsets.some(pos => pos < 0) || offsets.some((pos, idx) => idx > 0 && pos <= offsets[idx - 1])) {
     failures.push(rel + ": footer must contain ordered credit / brand / rights classes");
   }
-  if (!footer.includes("© sixteenpct · FF14 JOURNEY") || !footer.includes("FINAL FANTASY XIV © SQUARE ENIX")) {
+  if (!footer.includes("© sixteenpct · FFXIV JOURNEY") || !footer.includes("FINAL FANTASY XIV © SQUARE ENIX")) {
     failures.push(rel + ": missing approved credit or rights text");
   }
   // Two approved legacy pages have equivalent inline footer CSS.

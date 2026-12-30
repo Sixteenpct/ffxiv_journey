@@ -32,7 +32,7 @@
 
 ## 全站上下捲動
 
-- 所有既有及未來 FF14 Journey 公開頁的「捲到底部」及「TOP」按鈕共用 assets/scroll-tools.js，以 requestAnimationFrame 執行固定 180ms 三次緩出動畫，終點限制在實際可捲範圍；連按取消前一動畫。prefers-reduced-motion 時直接定位。此規則包含素材製作工坊、職業養成學院、講義索引、副本攻略學院及所有職業講義；沒有按鈕的頁面不額外新增按鈕。舊 pve/courses/scroll-tools.js 保留相同實作供快取 HTML 相容。
+- 所有既有及未來 FFXIV Journey 公開頁的「捲到底部」及「TOP」按鈕共用 assets/scroll-tools.js，以 requestAnimationFrame 執行固定 180ms 三次緩出動畫，終點限制在實際可捲範圍；連按取消前一動畫。prefers-reduced-motion 時直接定位。此規則包含素材製作工坊、職業養成學院、講義索引、副本攻略學院及所有職業講義；沒有按鈕的頁面不額外新增按鈕。舊 pve/courses/scroll-tools.js 保留相同實作供快取 HTML 相容。
 
 ## 章節閱讀細節｜2026-10-11 最新追修
 

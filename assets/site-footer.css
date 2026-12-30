@@ -1,4 +1,4 @@
-/* FF14 Journey · shared readable library footer
+/* FFXIV Journey · shared readable library footer
    Match the Journey homepage and Sky Atlas workbench, independently of page body text. */
 .site-footer{
   display:block;flex:0 0 auto;width:calc(100% - 54px);max-width:1240px;margin:0 auto;

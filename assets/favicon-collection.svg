@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="FF14 Journey 收藏分館水晶標記">
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="FFXIV Journey 收藏分館水晶標記">
  <defs><clipPath id="board"><rect x="1" y="1" width="62" height="62" rx="13"/></clipPath></defs>
  <rect x="1" y="1" width="62" height="62" rx="13" fill="#F3FBF8"/>
  <g clip-path="url(#board)">
